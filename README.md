@@ -40,6 +40,19 @@ A parameterised agent-workflow platform: one multi-hop skeleton — *plan → re
 - **gtm_research** — account intelligence: decomposition across signals / ICP routing / package discounts / case-law compliance, producing a structured briefing (**deterministic scorecard** / industry cheatsheet / tier-linked follow-up cadence / red-line check / **deterministic first-touch email draft** / hours-saved estimate / human-decisions list)
   — scorecard and email draft are computed by code, so **the six-section briefing is complete even with no LLM key configured**
 
+## Use cases
+
+- **Compliance teams** asking "can we give employees ChatGPT-style Q&A over internal docs without leaking" — sub-question RBAC + customer-present disclosure gate: the same question yields a cited answer for admin, a designed `no_context` refusal for sales, and case-studies-only in front of a customer.
+- **Fintech / regulated stacks** needing PII masked *before the LLM sees it* — 8 identifier classes masked pre-model, validated by Luhn / mod-97 (not length guessing), with a post-generation answer re-check for invented numbers.
+- **RAG builders** hitting "how do we prove the answer came from a document" — tamper-evident audit chain (SHA-256, append-only) + citations carrying document mtime; 337 assertions run in CI on every push.
+- **Agent builders** fighting "the demo works, production leaks" — the three-gate pattern (RBAC → disclosure → shield) ports to any multi-step agent pipeline: every stage asserted, every failure loud, a human approves anything irreversible.
+
+## Same pattern, your workflow
+
+We build agent pipelines for business workflows with this exact evaluation discipline — three-role review gates, calibrated thresholds, assertions in CI, human approval on irreversible actions. **Free workflow audit**: describe the task you want automated and get a written breakdown of where it breaks and how we'd gate it.
+
+→ [github.com/summersalt827](https://github.com/summersalt827) · issues and DMs welcome
+
 ## Core capabilities
 
 **Retrieval & generation**
