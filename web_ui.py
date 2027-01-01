@@ -342,6 +342,8 @@ class KBHandler(BaseHTTPRequestHandler):
             self._handle_audit(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query))
         elif path == "/api/audit/verify":
             self._handle_audit_verify(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query))
+        elif path == "/api/me":
+            self._handle_me()
         elif path.startswith("/static/"):
             self._handle_static(path[len("/static/"):])
         else:
@@ -427,6 +429,23 @@ class KBHandler(BaseHTTPRequestHandler):
         })
 
     # ---- 登录 / 登出 ----
+
+    def _handle_me(self) -> None:
+        """当前令牌对应的账号信息; 令牌无效返回 401。前端启动时用它校验恢复的会话。"""
+        if not self._auth_enabled():
+            self._send_error_json(400, "当前为 anonymous 模式, 无令牌校验")
+            return
+        acct = self._require_account()
+        if acct is None:
+            return                                   # 已写 401
+        self._send_json(200, {
+            "status": "ok",
+            "user": acct.username,
+            "role": acct.role,
+            "display": acct.display,
+            "allowed_dirs": list(ROLE_ALLOWED_DIRS.get(acct.role, ())),
+            "ts": _now_iso(),
+        })
 
     def _handle_login(self) -> None:
         """口令换令牌: POST {username, password} => {token, user, role, expires_at}。"""

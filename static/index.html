@@ -1211,6 +1211,7 @@
   function send(question) {
     question = (question || "").trim();
     if (!question || busy) return;
+    var sendOk = false;
 
     // 角色/用户名不再随请求发送: 身份完全由 Authorization 头里的令牌决定
     if (authMode !== "anonymous" && !session.token) { onUnauthorized(T("请先登录")); return; }
@@ -1243,13 +1244,20 @@
           addError((res.data && res.data.error) || ("HTTP " + res.status));
         } else {
           addAnswer(res.data);
+          sendOk = true;
         }
       })
       .catch(function (err) {
         thinking.row.remove();
         addError(String(err));
       })
-      .then(function () { setBusy(false); if (demoMode) demoStepDone(); });
+      .then(function () {
+        setBusy(false);
+        if (demoMode) {
+          if (sendOk) { demoStepDone(); }
+          else { demoBusy = false; demoRender(); }   // 失败不消耗演示步骤, 重试同一问
+        }
+      });
   }
 
   sendBtn.addEventListener("click", function () { send(inputEl.value); });
@@ -1469,6 +1477,10 @@
           token: saved.token, user: saved.user || "", role: saved.role || "",
           display: saved.display || saved.user || ""
         };
+        // 服务重启后旧令牌会失效: 用 /api/me 校验, 失效则静默清除, 避免 UI 假装已登录
+        fetch("/api/me", { headers: authHeaders({}) })
+          .then(function (r) { if (r.status === 401) clearSession(); })
+          .catch(function () { /* 网络异常时保留, 提问时服务端 401 会兜底 */ });
       }
     } catch (e) { /* 解析失败按未登录处理 */ }
   })();

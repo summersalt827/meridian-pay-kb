@@ -283,8 +283,7 @@ KB_AUTH_SECRET=$(openssl rand -hex 24) python3 web_ui.py
 
 ## 部署 (Render)
 
-`render.yaml` Blueprint 一键部署。Dashboard 补两个环境变量：`LLM_API_KEY`、`KB_AUTH_SECRET`
-（均为 sync: false，不入仓库）。已部署于 **https://meridian-pay-kb.onrender.com**
+`render.yaml` Blueprint 一键部署。Dashboard 只需补一个环境变量：`LLM_API_KEY`（`sync: false`，不入仓库）；`KB_AUTH_SECRET` 由 Render 自动生成（`generateValue: true`），重启后令牌不再失效。已部署于 **https://meridian-pay-kb.onrender.com**
 （UptimeRobot 5 分钟 ping 保持热机，热响应实测 0.34s，2026-10-25；GitHub keepalive 13 分钟 ping 兜底。不保活则 free 档空闲 15 分钟后休眠、首个请求约 21s 唤醒——2026-10-17 实测）。
 
 演示账号只属于演示实例：线上实例以 `KB_LIVE_READONLY=1` 运行（admin 唯一写端点已禁用），正式部署设 `KB_DEMO_ACCOUNTS=0` 可整体禁用内置演示账号（登录一律 401，health 不再报告演示账号）。

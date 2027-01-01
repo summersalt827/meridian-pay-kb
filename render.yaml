@@ -16,7 +16,7 @@ services:
       - key: KB_MIN_SCORE
         value: "0.17"
       - key: KB_AUTH_SECRET
-        sync: false
+        generateValue: true
       - key: KB_RESYNC_MINUTES
         value: "60"
       - key: KB_LOGIN_RATE_LIMIT
