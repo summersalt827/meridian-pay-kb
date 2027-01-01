@@ -495,11 +495,11 @@
     <!-- 登录前: 用户名 + 口令 -->
     <div class="field" id="userField">
       <label for="username">用户名</label>
-      <input id="username" type="text" value="alice" autocomplete="username">
+      <input id="username" type="text" value="alice" autocomplete="off" autocapitalize="off" spellcheck="false">
     </div>
     <div class="field" id="passField">
       <label for="password">口令</label>
-      <input id="password" type="password" autocomplete="current-password"
+      <input id="password" type="password" autocomplete="off"
              placeholder="演示口令 meridian-demo">
     </div>
     <button class="audit-btn" id="loginBtn">登录</button>
@@ -1202,10 +1202,12 @@
       .then(function () { clearSession(); if (typeof after === "function") after(); });
   }
 
-  loginBtn.addEventListener("click", doLogin);
+  loginBtn.addEventListener("click", function () {
+    if (demoMode) { demoRun(); } else { doLogin(); }
+  });
   logoutBtn.addEventListener("click", doLogout);
   passEl.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); doLogin(); }
+    if (e.key === "Enter") { e.preventDefault(); if (demoMode) { demoRun(); } else { doLogin(); } }
   });
 
   function send(question) {
